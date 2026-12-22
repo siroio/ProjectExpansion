@@ -42,6 +42,16 @@ Each feature links to its page on the [wiki](https://github.com/DonovanDMC/Proje
 </tr>
 </table>
 
+#### Machine tiers after Final
+
+Collectors, Relays, EMC Links and Power Flowers continue for ten tiers after Final (MK 16), from Lunar to Eternity. Each tier multiplies Collector output, Relay bonus and Power Flower output by six. At default settings an Eternity Power Flower (MK 26) produces 2,899,889,379,052,829,540,352 EMC per second before the Compact Sun bonus. EMC Links retain Final's unlimited transfer and gain three inventory slots per tier.
+
+1. Surround a Final Star Shard with eight Fading Fuel to craft Lunar Matter. For later tiers, surround one piece of the previous tier's Matter with eight Fading Fuel.
+2. Combine the previous Collector or Relay with the new Matter. Upgrade an EMC Link with the previous link, two pieces of the new Matter and two of each Covalence Dust. Nine matching Collectors make a Compressed Collector.
+3. To craft a Power Flower, place an EMC Link between two Compressed Collectors in the top row and fill the other six slots with Relays. Use the same tier for every part. To upgrade an existing flower, replace the center Relay with the previous tier's Power Flower.
+
+Once you learn the next tier, the Matter Upgrader can upgrade a placed machine for the difference in EMC. A Power Flower keeps its owner, mode and stored EMC.
+
 ### Moving & Storing EMC
 
 <table>

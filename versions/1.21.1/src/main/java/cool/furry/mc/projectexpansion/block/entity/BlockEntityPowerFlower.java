@@ -21,7 +21,6 @@ import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import org.jetbrains.annotations.Nullable;
 
 import java.math.BigInteger;
-import java.util.Objects;
 
 @SuppressWarnings("unused")
 public class BlockEntityPowerFlower extends BlockEntityOwnable implements IHasMatter, IHasSunBonus, IEmcStorageBigInteger, IGeneratesEMC {
@@ -56,12 +55,11 @@ public class BlockEntityPowerFlower extends BlockEntityOwnable implements IHasMa
     }
 
     public void tickServer(Level level, BlockPos pos, BlockState state, BlockEntityPowerFlower blockEntity) {
-        if (level.isClientSide || (level.getGameTime() % Config.server.tickDelay.get()) != Util.mod(hashCode(), Config.server.tickDelay.get())) return;
-        BigInteger res = getMatter().getPowerFlowerOutputForTicks(Config.server.tickDelay.get());
-        if(hasSunBonus() && getSunBonus() != null) {
-            res = res.multiply(BigInteger.valueOf(getSunBonus()));
-        }
-        emc = emc.add(res);
+        if (level.isClientSide) return;
+        int delay = Config.server.tickDelay.get();
+        long gameTime = level.getGameTime();
+        if (gameTime % delay != Util.mod(hashCode(), delay)) return;
+        emc = emc.add(Matter.outputForTicks(getGeneratedEMC(), delay, gameTime));
         switch (mode) {
             case PLAYER -> {
                 ServerPlayer player = Util.getPlayer(level, owner);
@@ -128,10 +126,9 @@ public class BlockEntityPowerFlower extends BlockEntityOwnable implements IHasMa
     @Override
     public BigInteger getMaximumEmcBigInteger() {
         BigInteger max = BigInteger.valueOf(Long.MAX_VALUE);
-        if(hasSunBonus()) {
-            max = max.multiply(BigInteger.valueOf(Objects.requireNonNull(getSunBonus())));
-        }
-        return max;
+        Integer bonus = getSunBonus();
+        if (bonus != null) max = max.multiply(BigInteger.valueOf(bonus));
+        return max.max(emc);
     }
 
     @Override
@@ -159,9 +156,7 @@ public class BlockEntityPowerFlower extends BlockEntityOwnable implements IHasMa
     @Override
     public BigInteger getGeneratedEMC() {
         BigInteger generated = getMatter().getPowerFlowerOutput();
-        if(hasSunBonus() && getSunBonus() != null) {
-            generated = generated.multiply(BigInteger.valueOf(getSunBonus()));
-        }
-        return generated;
+        Integer bonus = getSunBonus();
+        return bonus == null ? generated : generated.multiply(BigInteger.valueOf(bonus));
     }
 }

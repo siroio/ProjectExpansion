@@ -5,6 +5,8 @@ import com.alcatrazescapee.mcjunitlib.framework.IntegrationTestClass;
 import com.alcatrazescapee.mcjunitlib.framework.IntegrationTestHelper;
 import cool.furry.mc.projectexpansion.block.BlockEmcPipe;
 import cool.furry.mc.projectexpansion.block.entity.BlockEntityEmcPipe;
+import cool.furry.mc.projectexpansion.block.entity.BlockEntityCollector;
+import cool.furry.mc.projectexpansion.block.entity.BlockEntityEMCLink;
 import cool.furry.mc.projectexpansion.block.entity.BlockEntityPowerFlower;
 import cool.furry.mc.projectexpansion.block.entity.BlockEntityRelay;
 import cool.furry.mc.projectexpansion.gui.container.ContainerPowerFlower;
@@ -51,6 +53,88 @@ public class PowerFlowerTests {
 
     private static PipeSide pipeSide(IntegrationTestHelper helper) {
         return helper.getBlockState(NEXT).getValue(BlockEmcPipe.SIDES.get(Direction.WEST));
+    }
+
+    @IntegrationTest("empty")
+    public void eachPowerFlowerProducesSixTimesThePreviousTier(IntegrationTestHelper helper) {
+        BigInteger output = BigInteger.valueOf(102);
+        for (Matter tier : Matter.VALUES) {
+            setBlock(helper, FLOWER, tier.getPowerFlower());
+            BlockEntityPowerFlower flower = blockEntity(helper, FLOWER, BlockEntityPowerFlower.class);
+            check(flower.getMatter() == tier, "Wrong tier for " + tier);
+            check(flower.getGeneratedEMC().equals(output), tier + " should produce " + output + " EMC/s");
+            output = output.multiply(BigInteger.valueOf(6));
+        }
+        check(Matter.ETERNITY.getPowerFlowerOutput().equals(new BigInteger("2899889379052829540352")), "Unexpected MK 26 rate");
+    }
+
+    @IntegrationTest("empty")
+    public void powerFlowerRateIsIndependentOfTickDelay(IntegrationTestHelper helper) {
+        BigInteger perSecond = Matter.ETERNITY.getPowerFlowerOutput();
+        for (int delay : new int[]{1, 5, 7, 20, 37, 200}) {
+            BigInteger total = BigInteger.ZERO;
+            for (int i = 0; i < 20; i++) {
+                total = total.add(Matter.ETERNITY.getPowerFlowerOutputForTicks(delay, 17L + i * delay));
+            }
+            check(total.equals(perSecond.multiply(BigInteger.valueOf(delay))), "Incorrect EMC at " + delay + " ticks");
+        }
+    }
+
+    @IntegrationTest("empty")
+    public void eternityStoresAndReloadsMoreThanLongMax(IntegrationTestHelper helper) {
+        setBlock(helper, FLOWER, Matter.ETERNITY.getPowerFlower());
+        BlockEntityPowerFlower flower = blockEntity(helper, FLOWER, BlockEntityPowerFlower.class);
+        flower.setMode(PowerFlowerMode.STORAGE);
+        BigInteger expected = new BigInteger("2899889379052829540352");
+        waitUntil(helper, () -> {
+            check(flower.emc.equals(expected), "First production cycle stored " + flower.emc);
+            check(flower.getNeededEmcBigInteger().signum() >= 0, "Negative capacity");
+            TileEntity loaded = TileEntity.loadStatic(flower.getBlockState(), flower.save(new CompoundNBT()));
+            check(loaded instanceof BlockEntityPowerFlower, "Couldn't reload MK 26");
+            check(((BlockEntityPowerFlower) loaded).emc.equals(expected), "Stored EMC changed on reload");
+            check(flower.extractEmcBigInteger(expected, IEmcStorage.EmcAction.EXECUTE).equals(expected), "Extraction lost EMC");
+        });
+    }
+
+    @IntegrationTest("empty")
+    public void eternityCollectorStoresAFullSecondOfLight(IntegrationTestHelper helper) {
+        setBlock(helper, FLOWER.above(), net.minecraft.block.Blocks.GLOWSTONE);
+        setBlock(helper, FLOWER, Matter.ETERNITY.getCollector());
+        BlockEntityCollector collector = blockEntity(helper, FLOWER, BlockEntityCollector.class);
+        BigInteger expected = Matter.ETERNITY.getCollectorOutput();
+        waitUntil(helper, () -> {
+            check(collector.getGeneratedEMC().equals(expected), "Collector isn't at full light");
+            check(collector.getStoredEmcBigInteger().compareTo(expected) >= 0, "Collector never reached one second of output");
+        });
+    }
+
+    @IntegrationTest("empty")
+    public void eternityRelayAndLinkDeliverAFullFlowerCycle(IntegrationTestHelper helper) {
+        ServerPlayerEntity player = mockPlayer(helper);
+        setBlock(helper, FLOWER, Matter.ETERNITY.getPowerFlower());
+        setBlock(helper, NEXT, Matter.ETERNITY.getRelay());
+        setBlock(helper, AFTER, Matter.ETERNITY.getEMCLink());
+        blockEntity(helper, FLOWER, BlockEntityPowerFlower.class).setMode(PowerFlowerMode.EJECT);
+        blockEntity(helper, AFTER, BlockEntityEMCLink.class).setOwner(player);
+        BigInteger before = emc(player);
+        waitUntil(helper, () -> {
+            check(emc(player).subtract(before).equals(Matter.ETERNITY.getPowerFlowerOutput()), "Relay and link did not deliver a full MK 26 cycle");
+            removePlayer(player);
+        });
+    }
+
+    @IntegrationTest("empty")
+    public void eternityPaysItsOwnerInFull(IntegrationTestHelper helper) {
+        ServerPlayerEntity player = mockPlayer(helper);
+        setBlock(helper, FLOWER, Matter.ETERNITY.getPowerFlower());
+        BlockEntityPowerFlower flower = blockEntity(helper, FLOWER, BlockEntityPowerFlower.class);
+        flower.setOwner(player);
+        BigInteger before = emc(player);
+        waitUntil(helper, () -> {
+            check(emc(player).subtract(before).equals(new BigInteger("2899889379052829540352")), "MK 26 did not credit a full cycle");
+            check(flower.emc.signum() == 0, "Paid EMC stayed in the flower");
+            removePlayer(player);
+        });
     }
 
     @IntegrationTest("empty")

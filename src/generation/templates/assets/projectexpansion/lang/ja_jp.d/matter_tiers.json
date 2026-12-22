@@ -1,0 +1,15 @@
+{
+	"...tiers": {
+		"$each": "Object.keys(CELESTIAL)",
+		"$as": "tier",
+		"$do": {
+			"item.projectexpansion.{{tier}}_matter": "{{CELESTIAL[tier].japanese}}のマター",
+			"block.projectexpansion.{{tier}}_matter_block": "{{CELESTIAL[tier].japanese}}のマターブロック",
+			"block.projectexpansion.{{tier}}_collector": "{{CELESTIAL[tier].japanese}}のコレクター [MK {{MATTER.indexOf(tier) + 1}}]",
+			"item.projectexpansion.{{tier}}_compressed_collector": "{{CELESTIAL[tier].japanese}}の圧縮コレクター [MK {{MATTER.indexOf(tier) + 1}}]",
+			"block.projectexpansion.{{tier}}_relay": "{{CELESTIAL[tier].japanese}}のリレー [MK {{MATTER.indexOf(tier) + 1}}]",
+			"block.projectexpansion.{{tier}}_emc_link": "{{CELESTIAL[tier].japanese}}のEMCリンク [MK {{MATTER.indexOf(tier) + 1}}]",
+			"block.projectexpansion.{{tier}}_power_flower": "{{CELESTIAL[tier].japanese}}のパワーフラワー [MK {{MATTER.indexOf(tier) + 1}}]"
+		}
+	}
+}

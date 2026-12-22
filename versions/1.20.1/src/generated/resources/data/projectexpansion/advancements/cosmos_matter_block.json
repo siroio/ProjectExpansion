@@ -1,0 +1,34 @@
+{
+	"parent": "projectexpansion:cosmos_matter",
+	"criteria": {
+		"cosmos_matter_block": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"projectexpansion:cosmos_matter_block"
+						]
+					}
+				]
+			}
+		}
+	},
+	"display": {
+		"title": {
+			"translate": "advancements.projectexpansion.cosmos_matter_block"
+		},
+		"description": {
+			"translate": "advancements.projectexpansion.cosmos_matter_block.description"
+		},
+		"icon": {
+			"item": "projectexpansion:cosmos_matter_block"
+		}
+	},
+	"requirements": [
+		[
+			"cosmos_matter_block"
+		]
+	],
+	"sends_telemetry_event": true
+}

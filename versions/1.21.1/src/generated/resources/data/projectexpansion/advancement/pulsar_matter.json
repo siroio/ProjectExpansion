@@ -1,0 +1,32 @@
+{
+	"parent": "projectexpansion:nova_matter",
+	"criteria": {
+		"pulsar_matter": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "projectexpansion:pulsar_matter"
+					}
+				]
+			}
+		}
+	},
+	"display": {
+		"title": {
+			"translate": "advancements.projectexpansion.pulsar_matter"
+		},
+		"description": {
+			"translate": "advancements.projectexpansion.pulsar_matter.description"
+		},
+		"icon": {
+			"id": "projectexpansion:pulsar_matter"
+		}
+	},
+	"requirements": [
+		[
+			"pulsar_matter"
+		]
+	],
+	"sends_telemetry_event": true
+}

@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"group": "projectexpansion:matter/cosmos",
+	"pattern": [
+		"CCC",
+		"CCC",
+		"CCC"
+	],
+	"key": {
+		"C": {
+			"item": "projectexpansion:cosmos_collector"
+		}
+	},
+	"result": {
+		"item": "projectexpansion:cosmos_compressed_collector"
+	}
+}

@@ -1,0 +1,8 @@
+{
+	"parent": "minecraft:block/cube_bottom_top",
+	"textures": {
+		"side": "projectexpansion:block/matter/pink",
+		"bottom": "projectexpansion:block/matter/cyan",
+		"top": "projectexpansion:block/matter/cyan"
+	}
+}

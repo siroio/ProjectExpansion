@@ -1,0 +1,26 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"group": "projectexpansion:matter/nebula",
+	"pattern": [
+		"CLC",
+		"RPR",
+		"RRR"
+	],
+	"key": {
+		"L": {
+			"item": "projectexpansion:nebula_emc_link"
+		},
+		"C": {
+			"item": "projectexpansion:nebula_compressed_collector"
+		},
+		"R": {
+			"item": "projectexpansion:nebula_relay"
+		},
+		"P": {
+			"item": "projectexpansion:pulsar_power_flower"
+		}
+	},
+	"result": {
+		"item": "projectexpansion:nebula_power_flower"
+	}
+}

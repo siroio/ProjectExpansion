@@ -1,0 +1,15 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"group": "projectexpansion:matter/pulsar",
+	"ingredients": [
+		{
+			"item": "projectexpansion:nova_collector"
+		},
+		{
+			"item": "projectexpansion:pulsar_matter"
+		}
+	],
+	"result": {
+		"id": "projectexpansion:pulsar_collector"
+	}
+}

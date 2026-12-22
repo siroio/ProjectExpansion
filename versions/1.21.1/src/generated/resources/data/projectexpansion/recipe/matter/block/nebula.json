@@ -1,0 +1,21 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"group": "projectexpansion:matter/nebula",
+	"ingredients": [
+		{
+			"item": "projectexpansion:nebula_matter"
+		},
+		{
+			"item": "projectexpansion:nebula_matter"
+		},
+		{
+			"item": "projectexpansion:nebula_matter"
+		},
+		{
+			"item": "projectexpansion:nebula_matter"
+		}
+	],
+	"result": {
+		"id": "projectexpansion:nebula_matter_block"
+	}
+}

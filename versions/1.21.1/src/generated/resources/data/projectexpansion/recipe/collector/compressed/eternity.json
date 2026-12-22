@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"group": "projectexpansion:matter/eternity",
+	"pattern": [
+		"CCC",
+		"CCC",
+		"CCC"
+	],
+	"key": {
+		"C": {
+			"item": "projectexpansion:eternity_collector"
+		}
+	},
+	"result": {
+		"id": "projectexpansion:eternity_compressed_collector"
+	}
+}

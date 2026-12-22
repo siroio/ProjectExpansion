@@ -1,0 +1,32 @@
+{
+	"parent": "projectexpansion:pulsar_matter",
+	"criteria": {
+		"nebula_matter": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "projectexpansion:nebula_matter"
+					}
+				]
+			}
+		}
+	},
+	"display": {
+		"title": {
+			"translate": "advancements.projectexpansion.nebula_matter"
+		},
+		"description": {
+			"translate": "advancements.projectexpansion.nebula_matter.description"
+		},
+		"icon": {
+			"id": "projectexpansion:nebula_matter"
+		}
+	},
+	"requirements": [
+		[
+			"nebula_matter"
+		]
+	],
+	"sends_telemetry_event": true
+}

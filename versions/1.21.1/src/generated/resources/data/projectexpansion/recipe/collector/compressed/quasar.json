@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"group": "projectexpansion:matter/quasar",
+	"pattern": [
+		"CCC",
+		"CCC",
+		"CCC"
+	],
+	"key": {
+		"C": {
+			"item": "projectexpansion:quasar_collector"
+		}
+	},
+	"result": {
+		"id": "projectexpansion:quasar_compressed_collector"
+	}
+}

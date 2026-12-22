@@ -15,6 +15,16 @@
 		"projectexpansion:orange_relay",
 		"projectexpansion:white_relay",
 		"projectexpansion:fading_relay",
-		"projectexpansion:final_relay"
+		"projectexpansion:final_relay",
+		"projectexpansion:lunar_relay",
+		"projectexpansion:solar_relay",
+		"projectexpansion:nova_relay",
+		"projectexpansion:pulsar_relay",
+		"projectexpansion:nebula_relay",
+		"projectexpansion:quasar_relay",
+		"projectexpansion:galaxy_relay",
+		"projectexpansion:cluster_relay",
+		"projectexpansion:cosmos_relay",
+		"projectexpansion:eternity_relay"
 	]
 }

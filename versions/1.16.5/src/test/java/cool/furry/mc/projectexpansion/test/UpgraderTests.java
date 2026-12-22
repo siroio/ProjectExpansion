@@ -27,6 +27,7 @@ import net.minecraft.world.GameType;
 
 import java.math.BigInteger;
 import java.util.Objects;
+import java.util.function.Function;
 import java.util.UUID;
 
 import static cool.furry.mc.projectexpansion.test.TestUtil.blockEntity;
@@ -117,12 +118,82 @@ public class UpgraderTests {
     }
 
     @IntegrationTest("empty")
-    public void upgraderStopsAtFinal(IntegrationTestHelper helper) {
-        ServerPlayerEntity player = creativePlayer(helper);
+    public void upgraderTakesMachinesFromFinalToEternity(IntegrationTestHelper helper) {
+        ServerPlayerEntity player = survivalPlayer(helper);
         try {
-            setBlock(helper, POS, Objects.requireNonNull(Matter.FINAL.getCollector()));
-            check(upgrade(helper, player) == ActionResultType.FAIL, "A final collector was upgraded");
-            checkBlock(helper, Objects.requireNonNull(Matter.FINAL.getCollector()));
+            upgradeMachine(helper, player, Matter::getCollector);
+            upgradeMachine(helper, player, Matter::getRelay);
+            upgradeMachine(helper, player, Matter::getEMCLink);
+        } finally {
+            removePlayer(player);
+        }
+    }
+
+    private static void upgradeMachine(IntegrationTestHelper helper, ServerPlayerEntity player, Function<Matter, Block> machine) {
+        Block current = Objects.requireNonNull(machine.apply(Matter.FINAL));
+        setBlock(helper, POS, current);
+        boolean link = current == Matter.FINAL.getEMCLink();
+        if (link) blockEntity(helper, POS, BlockEntityEMCLink.class).setOwner(player);
+        for (Matter tier = Matter.LUNAR; tier != Matter.BASIC; tier = tier.next()) {
+            Block target = Objects.requireNonNull(machine.apply(tier));
+            long cost = emcValue(target.asItem()) - emcValue(current.asItem());
+            check(cost > 0, "Invalid upgrade cost for " + target);
+            knowledge(player).addKnowledge(ItemInfo.fromItem(target.asItem()));
+            knowledge(player).setEmc(BigInteger.valueOf(cost));
+            check(upgrade(helper, player) == ActionResultType.SUCCESS, "Upgrade failed for " + target);
+            checkBlock(helper, target);
+            check(emc(player).signum() == 0, "Wrong price for " + target);
+            if (link) check(player.getUUID().equals(blockEntity(helper, POS, BlockEntityEMCLink.class).owner), "Owner changed");
+            current = target;
+        }
+        check(upgrade(helper, player) == ActionResultType.FAIL, "Upgraded past Eternity");
+        checkBlock(helper, current);
+    }
+
+    @IntegrationTest("empty")
+    public void eternityMachinesHandleMoreThanLongMax(IntegrationTestHelper helper) {
+        Matter tier = Matter.ETERNITY;
+        setBlock(helper, POS, tier.getCollector());
+        BlockEntityCollector collector = blockEntity(helper, POS, BlockEntityCollector.class);
+        check(tier.getCollectorOutput().equals(new BigInteger("113721152119718805504")), "Unexpected MK 26 collector rate");
+        check(collector.getMaximumEmcBigInteger().compareTo(tier.getCollectorOutput().multiply(BigInteger.valueOf(60))) >= 0, "Collector can't hold one minute of output");
+        setBlock(helper, POS, tier.getRelay());
+        BlockEntityRelay relay = blockEntity(helper, POS, BlockEntityRelay.class);
+        BigInteger amount = tier.getPowerFlowerOutput();
+        check(relay.insertEmcBigInteger(amount, IEmcStorage.EmcAction.EXECUTE).equals(amount), "Relay truncated input");
+        check(relay.extractEmcBigInteger(amount, IEmcStorage.EmcAction.EXECUTE).equals(amount), "Relay lost stored EMC");
+        check(tier.getRelayTransfer().compareTo(amount) >= 0, "Relay can't pass a full flower cycle");
+        check(tier.getFluidEfficiencyPercentage() == Matter.FINAL.getFluidEfficiencyPercentage(), "Link exceeded maximum efficiency");
+    }
+
+    @IntegrationTest("empty")
+    public void upgraderKeepsStoredEmcFromFinalThroughEternity(IntegrationTestHelper helper) {
+        ServerPlayerEntity player = survivalPlayer(helper);
+        try {
+            setBlock(helper, POS, Matter.FINAL.getPowerFlower());
+            BlockEntityPowerFlower flower = blockEntity(helper, POS, BlockEntityPowerFlower.class);
+            flower.setOwner(player);
+            flower.setMode(PowerFlowerMode.STORAGE);
+            BigInteger stored = BigInteger.TEN.pow(20);
+            flower.emc = stored;
+            long price = emcValue(Objects.requireNonNull(Matter.FINAL.getPowerFlowerItem()));
+            for (int i = 0; i < 10; i++) {
+                Matter next = flower.getMatter().next();
+                long nextPrice = emcValue(Objects.requireNonNull(next.getPowerFlowerItem()));
+                check(nextPrice > price, next + " has " + nextPrice + " EMC after " + price);
+                knowledge(player).addKnowledge(ItemInfo.fromItem(Objects.requireNonNull(next.getPowerFlowerItem())));
+                knowledge(player).setEmc(BigInteger.valueOf(nextPrice - price));
+                check(upgrade(helper, player) == ActionResultType.SUCCESS, "Upgrade failed after " + flower.getMatter());
+                flower = blockEntity(helper, POS, BlockEntityPowerFlower.class);
+                check(flower.getMatter() == next, "Unexpected tier " + flower.getMatter());
+                check(emc(player).signum() == 0, "Incorrect upgrade charge for " + next);
+                price = nextPrice;
+                check(player.getUUID().equals(flower.owner), "Owner changed");
+                check(flower.getMode() == PowerFlowerMode.STORAGE, "Mode changed");
+                check(flower.emc.equals(stored), "Stored EMC changed");
+            }
+            check(upgrade(helper, player) == ActionResultType.FAIL, "MK 26 upgraded past the last tier");
+            checkBlock(helper, Matter.ETERNITY.getPowerFlower());
         } finally {
             removePlayer(player);
         }

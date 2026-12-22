@@ -1,0 +1,13 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"group": "projectexpansion:matter/lunar",
+	"ingredients": [
+		{
+			"item": "projectexpansion:lunar_matter_block"
+		}
+	],
+	"result": {
+		"id": "projectexpansion:lunar_matter",
+		"count": 4
+	}
+}

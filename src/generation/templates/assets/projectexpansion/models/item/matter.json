@@ -4,7 +4,8 @@
 	"$content": {
 		"parent": "minecraft:item/generated",
 		"textures": {
-			"layer0": "{{id(`item/matter/${tier}`)}}"
+			"layer0": "{{id(`item/matter/${matterTexture(CELESTIAL[tier]?.collector ?? tier)}`)}}",
+			"...": { "$if": "CELESTIAL[tier]", "layer1": "{{id(`block/emc_link/star/${CELESTIAL[tier].relay}`)}}" }
 		}
 	}
 }

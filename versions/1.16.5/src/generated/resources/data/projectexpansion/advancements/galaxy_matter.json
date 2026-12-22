@@ -1,0 +1,31 @@
+{
+	"parent": "projectexpansion:quasar_matter",
+	"criteria": {
+		"galaxy_matter": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"item": "projectexpansion:galaxy_matter"
+					}
+				]
+			}
+		}
+	},
+	"display": {
+		"title": {
+			"translate": "advancements.projectexpansion.galaxy_matter"
+		},
+		"description": {
+			"translate": "advancements.projectexpansion.galaxy_matter.description"
+		},
+		"icon": {
+			"item": "projectexpansion:galaxy_matter"
+		}
+	},
+	"requirements": [
+		[
+			"galaxy_matter"
+		]
+	]
+}

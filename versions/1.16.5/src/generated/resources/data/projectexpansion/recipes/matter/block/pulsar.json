@@ -1,0 +1,21 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"group": "projectexpansion:matter/pulsar",
+	"ingredients": [
+		{
+			"item": "projectexpansion:pulsar_matter"
+		},
+		{
+			"item": "projectexpansion:pulsar_matter"
+		},
+		{
+			"item": "projectexpansion:pulsar_matter"
+		},
+		{
+			"item": "projectexpansion:pulsar_matter"
+		}
+	],
+	"result": {
+		"item": "projectexpansion:pulsar_matter_block"
+	}
+}

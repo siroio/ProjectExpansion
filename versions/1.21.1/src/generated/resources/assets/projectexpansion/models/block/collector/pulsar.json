@@ -1,0 +1,8 @@
+{
+	"parent": "minecraft:block/cube_bottom_top",
+	"textures": {
+		"side": "projectexpansion:block/collector/cyan",
+		"bottom": "projectexpansion:block/collector/purple",
+		"top": "projectexpansion:block/collector/purple"
+	}
+}

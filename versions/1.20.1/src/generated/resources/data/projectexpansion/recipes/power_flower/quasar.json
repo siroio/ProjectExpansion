@@ -1,0 +1,23 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"group": "projectexpansion:matter/quasar",
+	"pattern": [
+		"CLC",
+		"RRR",
+		"RRR"
+	],
+	"key": {
+		"L": {
+			"item": "projectexpansion:quasar_emc_link"
+		},
+		"C": {
+			"item": "projectexpansion:quasar_compressed_collector"
+		},
+		"R": {
+			"item": "projectexpansion:quasar_relay"
+		}
+	},
+	"result": {
+		"item": "projectexpansion:quasar_power_flower"
+	}
+}

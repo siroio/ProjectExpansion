@@ -1,0 +1,26 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"group": "projectexpansion:matter/cluster",
+	"pattern": [
+		"CLC",
+		"RPR",
+		"RRR"
+	],
+	"key": {
+		"L": {
+			"item": "projectexpansion:cluster_emc_link"
+		},
+		"C": {
+			"item": "projectexpansion:cluster_compressed_collector"
+		},
+		"R": {
+			"item": "projectexpansion:cluster_relay"
+		},
+		"P": {
+			"item": "projectexpansion:galaxy_power_flower"
+		}
+	},
+	"result": {
+		"id": "projectexpansion:cluster_power_flower"
+	}
+}

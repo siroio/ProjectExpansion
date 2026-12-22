@@ -47,7 +47,20 @@ public enum Matter implements StringRepresentable, IMatterType {
     ORANGE( 9,  0, 0, 0, Util.EMPTY_TAG,  () -> MapColor.COLOR_ORANGE,  null,  null, DyeColor.ORANGE),
     WHITE(  9,  0, 0, 0, Util.EMPTY_TAG,  null,  null,  null, DyeColor.WHITE),
     FADING( 10,  0, 0, 0, Util.EMPTY_TAG,  () -> MapColor.COLOR_BLACK, null, null, DyeColor.GRAY),
-    FINAL(  10,  0, 0, 0, Util.EMPTY_TAG,  null, Items.FINAL_STAR_SHARD::get, null, DyeColor.GRAY);
+    FINAL(  10,  0, 0, 0, Util.EMPTY_TAG,  null, Items.FINAL_STAR_SHARD::get, null, DyeColor.GRAY),
+    LUNAR(DyeColor.WHITE),
+    SOLAR(DyeColor.YELLOW),
+    NOVA(DyeColor.ORANGE),
+    PULSAR(DyeColor.CYAN),
+    NEBULA(DyeColor.PINK),
+    QUASAR(DyeColor.BLUE),
+    GALAXY(DyeColor.PURPLE),
+    CLUSTER(DyeColor.MAGENTA),
+    COSMOS(DyeColor.GRAY),
+    ETERNITY(DyeColor.YELLOW);
+
+    private static final int FINAL_LEVEL = 16;
+    private static final BigInteger TICKS_PER_SECOND = BigInteger.valueOf(20);
     public final BigDecimal BASE_COLLECTOR_OUTPUT = BigDecimal.valueOf(4L);
     public final BigDecimal BASE_RELAY_BONUS = BigDecimal.valueOf(1L);
     public final BigDecimal BASE_RELAY_TRANSFER = BigDecimal.valueOf(64L);
@@ -66,7 +79,8 @@ public enum Matter implements StringRepresentable, IMatterType {
     public static final List<Matter> COMMON_ITEMS = List.of(BASIC, DARK, RED);
     public static final List<Matter> UNCOMMON_ITEMS = List.of(MAGENTA, PURPLE, VIOLET, BLUE);
     public static final List<Matter> RARE_ITEMS = List.of(CYAN, GREEN, LIME, YELLOW);
-    public static final List<Matter> EPIC_ITEMS = List.of(ORANGE, WHITE, FADING, FINAL);
+    public static final List<Matter> EPIC_ITEMS = List.of(ORANGE, WHITE, FADING, FINAL,
+            LUNAR, SOLAR, NOVA, PULSAR, NEBULA, QUASAR, GALAXY, CLUSTER, COSMOS, ETERNITY);
 
 
     public final String name;
@@ -115,15 +129,20 @@ public enum Matter implements StringRepresentable, IMatterType {
     @Nullable
     private DeferredHolder<Block, BlockMatter> blockMatterBlock = null;
     private final DyeColor color;
+
+    Matter(DyeColor color) {
+        this(0, 0, 0, 0, Util.EMPTY_TAG, null, null, null, color);
+    }
+
     Matter(int fluidEfficiency, float attackDamage, float efficiency, float chargeModifier, TagKey<Block> incorrectBlockForDrops, @Nullable Supplier<MapColor> mapColor, @Nullable Supplier<Item> existingItem, @Nullable Supplier<Block> existingBlock, DyeColor color) {
-        boolean isFinal = name().equals("FINAL"); // we can't access the FINAL member because we're in the constructor
         this.name = name().toLowerCase(Locale.US);
         this.hasItem = existingItem == null && ordinal() != 0;
-        this.hasBlock = existingBlock == null && ordinal() != 0 && ordinal() != 15;
+        this.hasBlock = hasItem && existingBlock == null;
         this.level = ordinal() + 1;
         this.collectorOutputBase = getValue(BASE_COLLECTOR_OUTPUT);
         this.relayBonusBase = getValue(BASE_RELAY_BONUS);
-        this.relayTransferBase = isFinal ? BigDecimal.valueOf(Long.MAX_VALUE) : getValue(BASE_RELAY_TRANSFER);
+        this.relayTransferBase = level < FINAL_LEVEL ? getValue(BASE_RELAY_TRANSFER)
+                : new BigDecimal(BigInteger.valueOf(Long.MAX_VALUE).shiftLeft(level - FINAL_LEVEL));
         this.fluidEfficiency = fluidEfficiency;
         this.attackDamage = attackDamage;
         this.efficiency = efficiency;
@@ -177,9 +196,23 @@ public enum Matter implements StringRepresentable, IMatterType {
     }
 
     public BigInteger getPowerFlowerOutputForTicks(int ticks) {
-        if (ticks == 20) return getPowerFlowerOutput();
-        BigInteger div20 = getPowerFlowerOutput().divide(BigInteger.valueOf(20));
-        return div20.multiply(BigInteger.valueOf(ticks));
+        return getPowerFlowerOutputForTicks(ticks, 0);
+    }
+
+    public BigInteger getPowerFlowerOutputForTicks(int ticks, long startTick) {
+        return outputForTicks(getPowerFlowerOutput(), ticks, startTick);
+    }
+
+    public static BigInteger outputForTicks(BigInteger perSecond, int ticks, long startTick) {
+        if (ticks == 20) return perSecond;
+        long phase = Math.floorMod(startTick, 20L);
+        BigInteger before = perSecond.multiply(BigInteger.valueOf(phase)).divide(TICKS_PER_SECOND);
+        BigInteger after = perSecond.multiply(BigInteger.valueOf(phase + ticks)).divide(TICKS_PER_SECOND);
+        return after.subtract(before);
+    }
+
+    public BigInteger getCollectorCapacity() {
+        return Fuel.roundToNearest(getCollectorOutput().multiply(BigInteger.valueOf(60)));
     }
 
     public BigInteger getCollectorOutput() {
@@ -210,6 +243,10 @@ public enum Matter implements StringRepresentable, IMatterType {
     }
     public BigInteger getRelayTransferForTicks(int ticks) {
         return getRelayTransfer();
+    }
+
+    public boolean hasUnlimitedLinkTransfer() {
+        return level >= FINAL_LEVEL;
     }
 
     public int getEMCLinkInventorySize() {
@@ -248,7 +285,7 @@ public enum Matter implements StringRepresentable, IMatterType {
 
     public MutableComponent getFormattedComponent(BigInteger value) {
         //  && !Screen.hasShiftDown()
-        return (equals(FINAL) ? Component.literal("INFINITY") : EMCFormat.getComponent(value)).setStyle(ColorStyle.GREEN);
+        return (level >= FINAL_LEVEL ? Component.literal("INFINITY") : EMCFormat.getComponent(value)).setStyle(ColorStyle.GREEN);
     }
 
     public MutableComponent getEMCLinkItemLimitComponent() {

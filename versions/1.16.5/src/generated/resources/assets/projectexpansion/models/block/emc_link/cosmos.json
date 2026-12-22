@@ -1,0 +1,9 @@
+{
+	"parent": "projectexpansion:block/emc_link/layers",
+	"textures": {
+		"particle": "projectexpansion:block/emc_link/base",
+		"base": "projectexpansion:block/emc_link/base",
+		"star": "projectexpansion:block/emc_link/star/fading",
+		"cap": "projectexpansion:block/emc_link/star/final"
+	}
+}

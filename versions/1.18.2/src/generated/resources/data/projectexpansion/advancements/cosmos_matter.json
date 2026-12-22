@@ -1,0 +1,33 @@
+{
+	"parent": "projectexpansion:cluster_matter",
+	"criteria": {
+		"cosmos_matter": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"projectexpansion:cosmos_matter"
+						]
+					}
+				]
+			}
+		}
+	},
+	"display": {
+		"title": {
+			"translate": "advancements.projectexpansion.cosmos_matter"
+		},
+		"description": {
+			"translate": "advancements.projectexpansion.cosmos_matter.description"
+		},
+		"icon": {
+			"item": "projectexpansion:cosmos_matter"
+		}
+	},
+	"requirements": [
+		[
+			"cosmos_matter"
+		]
+	]
+}

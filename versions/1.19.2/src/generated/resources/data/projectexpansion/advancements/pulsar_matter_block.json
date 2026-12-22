@@ -1,0 +1,33 @@
+{
+	"parent": "projectexpansion:pulsar_matter",
+	"criteria": {
+		"pulsar_matter_block": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"projectexpansion:pulsar_matter_block"
+						]
+					}
+				]
+			}
+		}
+	},
+	"display": {
+		"title": {
+			"translate": "advancements.projectexpansion.pulsar_matter_block"
+		},
+		"description": {
+			"translate": "advancements.projectexpansion.pulsar_matter_block.description"
+		},
+		"icon": {
+			"item": "projectexpansion:pulsar_matter_block"
+		}
+	},
+	"requirements": [
+		[
+			"pulsar_matter_block"
+		]
+	]
+}

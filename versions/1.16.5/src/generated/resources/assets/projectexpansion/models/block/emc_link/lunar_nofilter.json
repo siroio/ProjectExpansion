@@ -1,0 +1,9 @@
+{
+	"parent": "projectexpansion:block/emc_link/layers",
+	"textures": {
+		"particle": "projectexpansion:block/emc_link/base_nofilter",
+		"base": "projectexpansion:block/emc_link/base_nofilter",
+		"star": "projectexpansion:block/emc_link/star/white",
+		"cap": "projectexpansion:block/emc_link/star/blue"
+	}
+}

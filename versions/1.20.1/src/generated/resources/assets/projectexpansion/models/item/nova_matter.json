@@ -1,0 +1,7 @@
+{
+	"parent": "minecraft:item/generated",
+	"textures": {
+		"layer0": "projectexpansion:item/matter/orange",
+		"layer1": "projectexpansion:block/emc_link/star/white"
+	}
+}

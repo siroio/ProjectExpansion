@@ -4,8 +4,8 @@
 	"$content": {
 		"parent": "projectexpansion:block/power_flower/base",
 		"textures": {
-			"collector": "{{id(`block/collector/${tier}`)}}",
-			"relay": "{{id(`block/relay/${tier}`)}}"
+			"collector": "{{id(`block/collector/${CELESTIAL[tier]?.collector ?? tier}`)}}",
+			"relay": "{{id(`block/relay/${CELESTIAL[tier]?.relay ?? tier}`)}}"
 		}
 	}
 }

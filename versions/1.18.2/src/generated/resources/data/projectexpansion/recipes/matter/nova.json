@@ -1,0 +1,20 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"group": "projectexpansion:matter/nova",
+	"pattern": [
+		"FFF",
+		"FMF",
+		"FFF"
+	],
+	"key": {
+		"F": {
+			"item": "projectexpansion:fading_fuel"
+		},
+		"M": {
+			"item": "projectexpansion:solar_matter"
+		}
+	},
+	"result": {
+		"item": "projectexpansion:nova_matter"
+	}
+}

@@ -1,0 +1,31 @@
+{
+	"parent": "projectexpansion:eternity_matter",
+	"criteria": {
+		"eternity_matter_block": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"item": "projectexpansion:eternity_matter_block"
+					}
+				]
+			}
+		}
+	},
+	"display": {
+		"title": {
+			"translate": "advancements.projectexpansion.eternity_matter_block"
+		},
+		"description": {
+			"translate": "advancements.projectexpansion.eternity_matter_block.description"
+		},
+		"icon": {
+			"item": "projectexpansion:eternity_matter_block"
+		}
+	},
+	"requirements": [
+		[
+			"eternity_matter_block"
+		]
+	]
+}

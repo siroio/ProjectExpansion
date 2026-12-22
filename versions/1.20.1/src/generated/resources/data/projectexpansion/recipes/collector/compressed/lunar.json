@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"group": "projectexpansion:matter/lunar",
+	"pattern": [
+		"CCC",
+		"CCC",
+		"CCC"
+	],
+	"key": {
+		"C": {
+			"item": "projectexpansion:lunar_collector"
+		}
+	},
+	"result": {
+		"item": "projectexpansion:lunar_compressed_collector"
+	}
+}

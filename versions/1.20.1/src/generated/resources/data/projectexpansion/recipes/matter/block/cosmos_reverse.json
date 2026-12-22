@@ -1,0 +1,13 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"group": "projectexpansion:matter/cosmos",
+	"ingredients": [
+		{
+			"item": "projectexpansion:cosmos_matter_block"
+		}
+	],
+	"result": {
+		"item": "projectexpansion:cosmos_matter",
+		"count": 4
+	}
+}

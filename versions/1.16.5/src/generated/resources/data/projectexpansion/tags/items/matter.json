@@ -11,6 +11,16 @@
 		"projectexpansion:yellow_matter",
 		"projectexpansion:orange_matter",
 		"projectexpansion:white_matter",
-		"projectexpansion:fading_matter"
+		"projectexpansion:fading_matter",
+		"projectexpansion:lunar_matter",
+		"projectexpansion:solar_matter",
+		"projectexpansion:nova_matter",
+		"projectexpansion:pulsar_matter",
+		"projectexpansion:nebula_matter",
+		"projectexpansion:quasar_matter",
+		"projectexpansion:galaxy_matter",
+		"projectexpansion:cluster_matter",
+		"projectexpansion:cosmos_matter",
+		"projectexpansion:eternity_matter"
 	]
 }

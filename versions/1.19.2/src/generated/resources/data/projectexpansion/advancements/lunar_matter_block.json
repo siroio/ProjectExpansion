@@ -1,0 +1,33 @@
+{
+	"parent": "projectexpansion:lunar_matter",
+	"criteria": {
+		"lunar_matter_block": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"projectexpansion:lunar_matter_block"
+						]
+					}
+				]
+			}
+		}
+	},
+	"display": {
+		"title": {
+			"translate": "advancements.projectexpansion.lunar_matter_block"
+		},
+		"description": {
+			"translate": "advancements.projectexpansion.lunar_matter_block.description"
+		},
+		"icon": {
+			"item": "projectexpansion:lunar_matter_block"
+		}
+	},
+	"requirements": [
+		[
+			"lunar_matter_block"
+		]
+	]
+}

@@ -15,6 +15,16 @@
 		"projectexpansion:orange_power_flower",
 		"projectexpansion:white_power_flower",
 		"projectexpansion:fading_power_flower",
-		"projectexpansion:final_power_flower"
+		"projectexpansion:final_power_flower",
+		"projectexpansion:lunar_power_flower",
+		"projectexpansion:solar_power_flower",
+		"projectexpansion:nova_power_flower",
+		"projectexpansion:pulsar_power_flower",
+		"projectexpansion:nebula_power_flower",
+		"projectexpansion:quasar_power_flower",
+		"projectexpansion:galaxy_power_flower",
+		"projectexpansion:cluster_power_flower",
+		"projectexpansion:cosmos_power_flower",
+		"projectexpansion:eternity_power_flower"
 	]
 }

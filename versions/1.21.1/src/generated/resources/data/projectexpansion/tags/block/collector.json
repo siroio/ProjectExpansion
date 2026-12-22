@@ -15,6 +15,16 @@
 		"projectexpansion:orange_collector",
 		"projectexpansion:white_collector",
 		"projectexpansion:fading_collector",
-		"projectexpansion:final_collector"
+		"projectexpansion:final_collector",
+		"projectexpansion:lunar_collector",
+		"projectexpansion:solar_collector",
+		"projectexpansion:nova_collector",
+		"projectexpansion:pulsar_collector",
+		"projectexpansion:nebula_collector",
+		"projectexpansion:quasar_collector",
+		"projectexpansion:galaxy_collector",
+		"projectexpansion:cluster_collector",
+		"projectexpansion:cosmos_collector",
+		"projectexpansion:eternity_collector"
 	]
 }

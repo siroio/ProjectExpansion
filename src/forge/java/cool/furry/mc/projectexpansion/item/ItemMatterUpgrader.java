@@ -61,7 +61,7 @@ public class ItemMatterUpgrader extends Item {
             upgradeTo = matter.next();
         } else return InteractionResult.PASS;
 
-        if (matter == Matter.FINAL) {
+        if (matter == Matter.ETERNITY) {
             player.displayClientMessage(Lang.Items.MATTER_UPGRADER_MAX_UPGRADE.translateColored(ChatFormatting.RED), true);
             return InteractionResult.FAIL;
         }
@@ -129,8 +129,9 @@ public class ItemMatterUpgrader extends Item {
             upgradeBlock = Objects.requireNonNull(upgradeTo.getRelay());
         }
 
-        if (upgrade == null || !provider.hasKnowledge(ItemInfo.fromItem(upgrade)) && !player.isCreative()) {
-            player.displayClientMessage(Lang.Items.MATTER_UPGRADER_NOT_LEARNED.translateColored(ChatFormatting.RED, Objects.requireNonNull(upgrade).getDescription()), true);
+        if (upgrade == null) return InteractionResult.PASS;
+        if (!player.isCreative() && !provider.hasKnowledge(ItemInfo.fromItem(upgrade))) {
+            player.displayClientMessage(Lang.Items.MATTER_UPGRADER_NOT_LEARNED.translateColored(ChatFormatting.RED, upgrade.getDescription()), true);
             return InteractionResult.FAIL;
         }
 

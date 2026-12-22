@@ -1,0 +1,13 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"group": "projectexpansion:matter/solar",
+	"ingredients": [
+		{
+			"item": "projectexpansion:solar_matter_block"
+		}
+	],
+	"result": {
+		"id": "projectexpansion:solar_matter",
+		"count": 4
+	}
+}

@@ -1,0 +1,26 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"group": "projectexpansion:matter/galaxy",
+	"pattern": [
+		"CLC",
+		"RPR",
+		"RRR"
+	],
+	"key": {
+		"L": {
+			"item": "projectexpansion:galaxy_emc_link"
+		},
+		"C": {
+			"item": "projectexpansion:galaxy_compressed_collector"
+		},
+		"R": {
+			"item": "projectexpansion:galaxy_relay"
+		},
+		"P": {
+			"item": "projectexpansion:quasar_power_flower"
+		}
+	},
+	"result": {
+		"id": "projectexpansion:galaxy_power_flower"
+	}
+}

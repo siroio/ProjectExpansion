@@ -1,0 +1,21 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"group": "projectexpansion:matter/nova",
+	"ingredients": [
+		{
+			"item": "projectexpansion:nova_matter"
+		},
+		{
+			"item": "projectexpansion:nova_matter"
+		},
+		{
+			"item": "projectexpansion:nova_matter"
+		},
+		{
+			"item": "projectexpansion:nova_matter"
+		}
+	],
+	"result": {
+		"item": "projectexpansion:nova_matter_block"
+	}
+}

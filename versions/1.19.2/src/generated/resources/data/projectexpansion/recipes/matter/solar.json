@@ -1,0 +1,20 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"group": "projectexpansion:matter/solar",
+	"pattern": [
+		"FFF",
+		"FMF",
+		"FFF"
+	],
+	"key": {
+		"F": {
+			"item": "projectexpansion:fading_fuel"
+		},
+		"M": {
+			"item": "projectexpansion:lunar_matter"
+		}
+	},
+	"result": {
+		"item": "projectexpansion:solar_matter"
+	}
+}

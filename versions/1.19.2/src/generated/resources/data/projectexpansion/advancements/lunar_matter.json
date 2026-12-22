@@ -1,0 +1,33 @@
+{
+	"parent": "projectexpansion:final_star_shard",
+	"criteria": {
+		"lunar_matter": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"projectexpansion:lunar_matter"
+						]
+					}
+				]
+			}
+		}
+	},
+	"display": {
+		"title": {
+			"translate": "advancements.projectexpansion.lunar_matter"
+		},
+		"description": {
+			"translate": "advancements.projectexpansion.lunar_matter.description"
+		},
+		"icon": {
+			"item": "projectexpansion:lunar_matter"
+		}
+	},
+	"requirements": [
+		[
+			"lunar_matter"
+		]
+	]
+}

@@ -1,6 +1,9 @@
 {
 	"parent": "minecraft:block/block",
 	"render_type": "minecraft:cutout",
+	"textures": {
+		"cap": "#star"
+	},
 	"elements": [
 		{
 			"from": [
@@ -135,7 +138,7 @@
 						16,
 						16
 					],
-					"texture": "#star",
+					"texture": "#cap",
 					"cullface": "up"
 				},
 				"down": {
@@ -145,7 +148,7 @@
 						16,
 						16
 					],
-					"texture": "#star",
+					"texture": "#cap",
 					"cullface": "down"
 				}
 			}

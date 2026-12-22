@@ -149,10 +149,7 @@ public enum Fuel {
     }
 
     public static long getCollectorEMCLimit(Matter matter) {
-        // the minimum storage needed for a minute straight of maximum output
-        BigInteger minute = matter.getCollectorOutput().multiply(BigInteger.valueOf(60));
-        // round to nearest multiple of 250, with respect to the order of magnitude
-        return Util.safeLongValue(roundToNearest(minute));
+        return Util.safeLongValue(matter.getCollectorCapacity());
     }
 
     public static BigInteger roundToNearest(BigInteger number) {

@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"group": "projectexpansion:matter/pulsar",
+	"pattern": [
+		"CCC",
+		"CCC",
+		"CCC"
+	],
+	"key": {
+		"C": {
+			"item": "projectexpansion:pulsar_collector"
+		}
+	},
+	"result": {
+		"item": "projectexpansion:pulsar_compressed_collector"
+	}
+}

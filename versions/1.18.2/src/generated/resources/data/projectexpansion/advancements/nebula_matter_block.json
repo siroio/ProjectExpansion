@@ -1,0 +1,33 @@
+{
+	"parent": "projectexpansion:nebula_matter",
+	"criteria": {
+		"nebula_matter_block": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"projectexpansion:nebula_matter_block"
+						]
+					}
+				]
+			}
+		}
+	},
+	"display": {
+		"title": {
+			"translate": "advancements.projectexpansion.nebula_matter_block"
+		},
+		"description": {
+			"translate": "advancements.projectexpansion.nebula_matter_block.description"
+		},
+		"icon": {
+			"item": "projectexpansion:nebula_matter_block"
+		}
+	},
+	"requirements": [
+		[
+			"nebula_matter_block"
+		]
+	]
+}

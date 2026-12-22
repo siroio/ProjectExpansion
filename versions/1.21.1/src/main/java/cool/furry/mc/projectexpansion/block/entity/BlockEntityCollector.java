@@ -237,12 +237,9 @@ public class BlockEntityCollector extends BlockEntityEMC implements IHasMatter, 
 
     @Override
     public BigInteger getMaximumEmcBigInteger() {
-        boolean sunBonus = hasSunBonus();
-        BigInteger max = BigInteger.valueOf(Fuel.getCollectorEMCLimit(Objects.requireNonNull(getMatter())));
-        if (sunBonus) {
-            max = max.multiply(BigInteger.valueOf(Objects.requireNonNull(getSunBonus())));
-        }
-        return max;
+        BigInteger max = getMatter().getCollectorCapacity();
+        Integer bonus = getSunBonus();
+        return bonus == null ? max : max.multiply(BigInteger.valueOf(bonus));
     }
 
     public long getEmcToNextGoal() {

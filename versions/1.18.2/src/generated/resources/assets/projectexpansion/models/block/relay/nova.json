@@ -1,0 +1,8 @@
+{
+	"parent": "minecraft:block/cube_bottom_top",
+	"textures": {
+		"side": "projectexpansion:block/relay/white",
+		"bottom": "projectexpansion:block/relay/orange",
+		"top": "projectexpansion:block/relay/orange"
+	}
+}

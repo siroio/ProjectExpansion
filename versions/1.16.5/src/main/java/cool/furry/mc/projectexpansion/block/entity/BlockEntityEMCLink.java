@@ -118,7 +118,7 @@ public class BlockEntityEMCLink extends BlockEntityNBTFilterable implements IHas
         @Nullable IKnowledgeProvider provider = Util.getKnowledgeProvider(owner);
         if (provider == null) return;
 
-        BigInteger toAdd = getMatter() == Matter.FINAL ? emc : remainingEMC.min(emc);
+        BigInteger toAdd = getMatter().hasUnlimitedLinkTransfer() ? emc : remainingEMC.min(emc);
         provider.setEmc(provider.getEmc().add(toAdd));
         emc = emc.subtract(toAdd).max(BigInteger.ZERO);
         if (player != null) provider.syncEmc(player);
@@ -257,7 +257,7 @@ public class BlockEntityEMCLink extends BlockEntityNBTFilterable implements IHas
         }
         @Override
         public BigInteger getMaximumEmcBigInteger() {
-            return getMatter().getEMCLinkEMCLimit();
+            return getMatter().getEMCLinkEMCLimit().max(emc);
         }
 
         // emc only goes in, it's handed to the owner straight away so there's never any to take back out
@@ -268,12 +268,12 @@ public class BlockEntityEMCLink extends BlockEntityNBTFilterable implements IHas
 
         @Override
         public BigInteger insertEmcBigInteger(BigInteger value, EmcAction action) {
-            boolean isFinal = getMatter() == Matter.FINAL;
-            BigInteger v = isFinal ? value : remainingEMC.min(value);
+            boolean unlimited = getMatter().hasUnlimitedLinkTransfer();
+            BigInteger v = unlimited ? value : remainingEMC.min(value);
 
             if (value.compareTo(BigInteger.ZERO) < 0) return BigInteger.ZERO;
             if (action.execute()) {
-                if (!isFinal) remainingEMC = remainingEMC.subtract(v);
+                if (!unlimited) remainingEMC = remainingEMC.subtract(v);
                 emc = emc.add(v);
                 markDirty();
             }
@@ -308,8 +308,8 @@ public class BlockEntityEMCLink extends BlockEntityNBTFilterable implements IHas
 
         @Override
         public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            boolean isFinal = getMatter() == Matter.FINAL;
-            if (slot == 0 || (!isFinal && remainingImport <= 0) || owner == null || stack.isEmpty() || !isItemValid(slot, stack) || Util.getPlayer(owner) == null) return stack;
+            boolean unlimited = getMatter().hasUnlimitedLinkTransfer();
+            if (slot == 0 || (!unlimited && remainingImport <= 0) || owner == null || stack.isEmpty() || !isItemValid(slot, stack) || Util.getPlayer(owner) == null) return stack;
 
             int count = stack.getCount();
             // the stack passed in is what's given back, so it's left untouched
@@ -320,7 +320,7 @@ public class BlockEntityEMCLink extends BlockEntityNBTFilterable implements IHas
             ItemInfo info = ItemInfo.fromStack(stack);
             if(getFilterStatus() && !ProjectEAPI.getEMCProxy().getPersistentInfo(info).equals(info)) return stack;
 
-            int insertCount = isFinal ? count : Math.min(count, remainingImport);
+            int insertCount = unlimited ? count : Math.min(count, remainingImport);
             if (!simulate) {
                 long itemValue = ProjectEAPI.getEMCProxy().getSellValue(single);
                 @Nullable IKnowledgeProvider provider = Util.getKnowledgeProvider(owner);
@@ -333,7 +333,7 @@ public class BlockEntityEMCLink extends BlockEntityNBTFilterable implements IHas
                         provider.syncKnowledgeChange(player, ProjectEAPI.getEMCProxy().getPersistentInfo(info), true);
                     provider.syncEmc(player);
                 }
-                if(!isFinal) remainingImport -= insertCount;
+                if(!unlimited) remainingImport -= insertCount;
                 markDirty();
             }
 
@@ -348,15 +348,15 @@ public class BlockEntityEMCLink extends BlockEntityNBTFilterable implements IHas
         }
 
         public ItemStack extractItemInternal(int slot, int amount, boolean simulate, boolean limit) {
-            boolean isFinal = getMatter() == Matter.FINAL;
-            if (slot != 0 || (!isFinal && remainingExport <= 0) || owner == null || itemStack.isEmpty() || Util.getPlayer(owner) == null) return ItemStack.EMPTY;
+            boolean unlimited = getMatter().hasUnlimitedLinkTransfer();
+            if (slot != 0 || (!unlimited && remainingExport <= 0) || owner == null || itemStack.isEmpty() || Util.getPlayer(owner) == null) return ItemStack.EMPTY;
 
             BigInteger itemValue = BigInteger.valueOf(ProjectEAPI.getEMCProxy().getValue(itemStack));
             if(itemValue.equals(BigInteger.ZERO)) return ItemStack.EMPTY;
             @Nullable IKnowledgeProvider provider = Util.getKnowledgeProvider(owner);
             if (provider == null) return ItemStack.EMPTY;
             BigInteger maxCount = provider.getEmc().divide(itemValue).min(BigInteger.valueOf(Integer.MAX_VALUE));
-            int extractCount = Math.min(amount, limit && !isFinal ? Math.min(maxCount.intValueExact(), remainingExport) : maxCount.intValueExact());
+            int extractCount = Math.min(amount, limit && !unlimited ? Math.min(maxCount.intValueExact(), remainingExport) : maxCount.intValueExact());
             if (extractCount <= 0) return ItemStack.EMPTY;
 
             ItemStack r = ProjectEAPI.getEMCProxy().getPersistentInfo(ItemInfo.fromStack(itemStack.copy())).createStack();
@@ -368,7 +368,7 @@ public class BlockEntityEMCLink extends BlockEntityNBTFilterable implements IHas
             ServerPlayerEntity player = Util.getPlayer(owner);
             if (player != null) provider.syncEmc(player);
 
-            if (limit && !isFinal) remainingExport -= extractCount;
+            if (limit && !unlimited) remainingExport -= extractCount;
             markDirty();
             return r;
         }
@@ -467,11 +467,10 @@ public class BlockEntityEMCLink extends BlockEntityNBTFilterable implements IHas
 
         @Override
         public FluidStack drain(int maxDrain, FluidAction action) {
-            boolean isFinal = getMatter() == Matter.FINAL;
+            boolean unlimited = getMatter().hasUnlimitedLinkTransfer();
             Fluid fluid = getFluid();
             if(fluid == null || !isValid() || Util.getPlayer(owner) == null) return FluidStack.EMPTY;
-            if(!isFinal && maxDrain > remainingFluid) maxDrain = remainingFluid;
-            if(maxDrain > remainingFluid) maxDrain = remainingFluid;
+            if (!unlimited) maxDrain = Math.min(maxDrain, remainingFluid);
             long cost = getFluidCost(maxDrain);
             @Nullable IKnowledgeProvider provider = Util.getKnowledgeProvider(owner);
             if(provider == null) return FluidStack.EMPTY;
@@ -482,12 +481,12 @@ public class BlockEntityEMCLink extends BlockEntityNBTFilterable implements IHas
                 // this is a bad way to estimate, it rounds up so we'll usually say less than what's really possible
                 BigDecimal max = dEMC.divide(BigDecimal.valueOf(getFluidCostPer()), RoundingMode.FLOOR);
                 maxDrain = Util.safeIntValue(max);
-                if(!isFinal &&maxDrain > remainingFluid) maxDrain = remainingFluid;
+                if (!unlimited) maxDrain = Math.min(maxDrain, remainingFluid);
                 if(maxDrain < 1) return FluidStack.EMPTY;
                 cost = getFluidCost(maxDrain);
             }
             if(action.execute()) {
-                if(!isFinal) remainingFluid -= maxDrain;
+                if(!unlimited) remainingFluid -= maxDrain;
                 markDirty();
                 if(!isFreeFluid()) {
                     provider.setEmc(emc.subtract(BigInteger.valueOf(cost)));

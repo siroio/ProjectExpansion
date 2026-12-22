@@ -1,0 +1,26 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"group": "projectexpansion:matter/pulsar",
+	"pattern": [
+		"CLC",
+		"RPR",
+		"RRR"
+	],
+	"key": {
+		"L": {
+			"item": "projectexpansion:pulsar_emc_link"
+		},
+		"C": {
+			"item": "projectexpansion:pulsar_compressed_collector"
+		},
+		"R": {
+			"item": "projectexpansion:pulsar_relay"
+		},
+		"P": {
+			"item": "projectexpansion:nova_power_flower"
+		}
+	},
+	"result": {
+		"id": "projectexpansion:pulsar_power_flower"
+	}
+}

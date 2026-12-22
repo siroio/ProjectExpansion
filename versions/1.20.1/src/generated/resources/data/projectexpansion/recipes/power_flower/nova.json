@@ -1,0 +1,23 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"group": "projectexpansion:matter/nova",
+	"pattern": [
+		"CLC",
+		"RRR",
+		"RRR"
+	],
+	"key": {
+		"L": {
+			"item": "projectexpansion:nova_emc_link"
+		},
+		"C": {
+			"item": "projectexpansion:nova_compressed_collector"
+		},
+		"R": {
+			"item": "projectexpansion:nova_relay"
+		}
+	},
+	"result": {
+		"item": "projectexpansion:nova_power_flower"
+	}
+}

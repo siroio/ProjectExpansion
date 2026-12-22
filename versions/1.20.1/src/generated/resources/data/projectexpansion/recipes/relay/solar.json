@@ -1,0 +1,15 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"group": "projectexpansion:matter/solar",
+	"ingredients": [
+		{
+			"item": "projectexpansion:lunar_relay"
+		},
+		{
+			"item": "projectexpansion:solar_matter"
+		}
+	],
+	"result": {
+		"item": "projectexpansion:solar_relay"
+	}
+}

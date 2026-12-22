@@ -1,0 +1,13 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"group": "projectexpansion:matter/nova",
+	"ingredients": [
+		{
+			"item": "projectexpansion:nova_matter_block"
+		}
+	],
+	"result": {
+		"id": "projectexpansion:nova_matter",
+		"count": 4
+	}
+}

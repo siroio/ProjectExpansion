@@ -1,0 +1,20 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"group": "projectexpansion:matter/eternity",
+	"pattern": [
+		"FFF",
+		"FMF",
+		"FFF"
+	],
+	"key": {
+		"F": {
+			"item": "projectexpansion:fading_fuel"
+		},
+		"M": {
+			"item": "projectexpansion:cosmos_matter"
+		}
+	},
+	"result": {
+		"item": "projectexpansion:eternity_matter"
+	}
+}

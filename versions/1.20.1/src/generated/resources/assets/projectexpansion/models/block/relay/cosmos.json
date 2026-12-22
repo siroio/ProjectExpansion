@@ -1,0 +1,8 @@
+{
+	"parent": "minecraft:block/cube_bottom_top",
+	"textures": {
+		"side": "projectexpansion:block/relay/final",
+		"bottom": "projectexpansion:block/relay/fading",
+		"top": "projectexpansion:block/relay/fading"
+	}
+}

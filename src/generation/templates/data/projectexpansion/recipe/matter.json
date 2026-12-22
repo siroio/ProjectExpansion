@@ -3,8 +3,9 @@
 		"tier": "MATTER_ITEMS",
 		"alt": [false, true]
 	},
+	"$if": "!alt || !CELESTIAL[tier]",
 	"$let": {
-		"fuel": "tier === MATTER_ITEMS[0] ? 'projecte:aeternalis_fuel' : id(`${previous(MATTER, tier)}_fuel`)",
+		"fuel": "CELESTIAL[tier] ? id('fading_fuel') : tier === MATTER_ITEMS[0] ? 'projecte:aeternalis_fuel' : id(`${previous(MATTER, tier)}_fuel`)",
 		"matter": "matterItem(previous(MATTER, tier))"
 	},
 	"$output": "matter/{{tier}}{{alt ? '_alt' : ''}}",
@@ -12,7 +13,7 @@
 		"$template": "_partials/recipe/shaped",
 		"$with": {
 			"group": "{{id(`matter/${tier}`)}}",
-			"pattern": "{{alt ? ['FFF', 'MMM', 'FFF'] : ['FMF', 'FMF', 'FMF']}}",
+			"pattern": "{{CELESTIAL[tier] ? ['FFF', 'FMF', 'FFF'] : alt ? ['FFF', 'MMM', 'FFF'] : ['FMF', 'FMF', 'FMF']}}",
 			"key": {
 				"F": "{{fuel}}",
 				"M": "{{matter}}"

@@ -15,6 +15,16 @@
 		"projectexpansion:orange_emc_link",
 		"projectexpansion:white_emc_link",
 		"projectexpansion:fading_emc_link",
-		"projectexpansion:final_emc_link"
+		"projectexpansion:final_emc_link",
+		"projectexpansion:lunar_emc_link",
+		"projectexpansion:solar_emc_link",
+		"projectexpansion:nova_emc_link",
+		"projectexpansion:pulsar_emc_link",
+		"projectexpansion:nebula_emc_link",
+		"projectexpansion:quasar_emc_link",
+		"projectexpansion:galaxy_emc_link",
+		"projectexpansion:cluster_emc_link",
+		"projectexpansion:cosmos_emc_link",
+		"projectexpansion:eternity_emc_link"
 	]
 }

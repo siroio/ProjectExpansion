@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"group": "projectexpansion:matter/solar",
+	"pattern": [
+		"CCC",
+		"CCC",
+		"CCC"
+	],
+	"key": {
+		"C": {
+			"item": "projectexpansion:solar_collector"
+		}
+	},
+	"result": {
+		"id": "projectexpansion:solar_compressed_collector"
+	}
+}

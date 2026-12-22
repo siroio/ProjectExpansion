@@ -41,6 +41,11 @@ public class BlockEntityRelay extends BlockEntityEMC implements IHasMatter, IRel
 
 
     @Override
+    public BigInteger getMaximumEmcBigInteger() {
+        return super.getMaximumEmcBigInteger().max(getMatter().getRelayTransfer());
+    }
+
+    @Override
     public Matter getMatter() {
         BlockRelay block = (BlockRelay) getBlockState().getBlock();
         if (block.getMatter() != matter) {

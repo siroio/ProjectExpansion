@@ -1,0 +1,13 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"group": "projectexpansion:matter/eternity",
+	"ingredients": [
+		{
+			"item": "projectexpansion:eternity_matter_block"
+		}
+	],
+	"result": {
+		"item": "projectexpansion:eternity_matter",
+		"count": 4
+	}
+}

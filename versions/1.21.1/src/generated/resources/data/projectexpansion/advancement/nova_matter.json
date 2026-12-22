@@ -1,0 +1,32 @@
+{
+	"parent": "projectexpansion:solar_matter",
+	"criteria": {
+		"nova_matter": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "projectexpansion:nova_matter"
+					}
+				]
+			}
+		}
+	},
+	"display": {
+		"title": {
+			"translate": "advancements.projectexpansion.nova_matter"
+		},
+		"description": {
+			"translate": "advancements.projectexpansion.nova_matter.description"
+		},
+		"icon": {
+			"id": "projectexpansion:nova_matter"
+		}
+	},
+	"requirements": [
+		[
+			"nova_matter"
+		]
+	],
+	"sends_telemetry_event": true
+}

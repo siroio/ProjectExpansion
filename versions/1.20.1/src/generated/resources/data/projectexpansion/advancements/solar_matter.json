@@ -1,0 +1,34 @@
+{
+	"parent": "projectexpansion:lunar_matter",
+	"criteria": {
+		"solar_matter": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"projectexpansion:solar_matter"
+						]
+					}
+				]
+			}
+		}
+	},
+	"display": {
+		"title": {
+			"translate": "advancements.projectexpansion.solar_matter"
+		},
+		"description": {
+			"translate": "advancements.projectexpansion.solar_matter.description"
+		},
+		"icon": {
+			"item": "projectexpansion:solar_matter"
+		}
+	},
+	"requirements": [
+		[
+			"solar_matter"
+		]
+	],
+	"sends_telemetry_event": true
+}

@@ -1,0 +1,34 @@
+{
+	"parent": "projectexpansion:galaxy_matter",
+	"criteria": {
+		"cluster_matter": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"projectexpansion:cluster_matter"
+						]
+					}
+				]
+			}
+		}
+	},
+	"display": {
+		"title": {
+			"translate": "advancements.projectexpansion.cluster_matter"
+		},
+		"description": {
+			"translate": "advancements.projectexpansion.cluster_matter.description"
+		},
+		"icon": {
+			"item": "projectexpansion:cluster_matter"
+		}
+	},
+	"requirements": [
+		[
+			"cluster_matter"
+		]
+	],
+	"sends_telemetry_event": true
+}

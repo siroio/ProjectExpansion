@@ -1,0 +1,15 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"group": "projectexpansion:matter/eternity",
+	"ingredients": [
+		{
+			"item": "projectexpansion:cosmos_collector"
+		},
+		{
+			"item": "projectexpansion:eternity_matter"
+		}
+	],
+	"result": {
+		"id": "projectexpansion:eternity_collector"
+	}
+}

@@ -1,0 +1,15 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"group": "projectexpansion:matter/cosmos",
+	"ingredients": [
+		{
+			"item": "projectexpansion:cluster_relay"
+		},
+		{
+			"item": "projectexpansion:cosmos_matter"
+		}
+	],
+	"result": {
+		"id": "projectexpansion:cosmos_relay"
+	}
+}

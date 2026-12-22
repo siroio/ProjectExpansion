@@ -1,0 +1,10 @@
+{
+	"variants": {
+		"filter=true": {
+			"model": "projectexpansion:block/emc_link/eternity"
+		},
+		"filter=false": {
+			"model": "projectexpansion:block/emc_link/eternity_nofilter"
+		}
+	}
+}

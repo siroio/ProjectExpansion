@@ -1,0 +1,33 @@
+{
+	"parent": "projectexpansion:galaxy_matter",
+	"criteria": {
+		"galaxy_matter_block": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"projectexpansion:galaxy_matter_block"
+						]
+					}
+				]
+			}
+		}
+	},
+	"display": {
+		"title": {
+			"translate": "advancements.projectexpansion.galaxy_matter_block"
+		},
+		"description": {
+			"translate": "advancements.projectexpansion.galaxy_matter_block.description"
+		},
+		"icon": {
+			"item": "projectexpansion:galaxy_matter_block"
+		}
+	},
+	"requirements": [
+		[
+			"galaxy_matter_block"
+		]
+	]
+}

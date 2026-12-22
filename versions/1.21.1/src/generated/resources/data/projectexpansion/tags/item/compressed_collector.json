@@ -15,6 +15,16 @@
 		"projectexpansion:orange_compressed_collector",
 		"projectexpansion:white_compressed_collector",
 		"projectexpansion:fading_compressed_collector",
-		"projectexpansion:final_compressed_collector"
+		"projectexpansion:final_compressed_collector",
+		"projectexpansion:lunar_compressed_collector",
+		"projectexpansion:solar_compressed_collector",
+		"projectexpansion:nova_compressed_collector",
+		"projectexpansion:pulsar_compressed_collector",
+		"projectexpansion:nebula_compressed_collector",
+		"projectexpansion:quasar_compressed_collector",
+		"projectexpansion:galaxy_compressed_collector",
+		"projectexpansion:cluster_compressed_collector",
+		"projectexpansion:cosmos_compressed_collector",
+		"projectexpansion:eternity_compressed_collector"
 	]
 }

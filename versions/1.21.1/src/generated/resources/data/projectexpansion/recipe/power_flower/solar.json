@@ -1,0 +1,23 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"group": "projectexpansion:matter/solar",
+	"pattern": [
+		"CLC",
+		"RRR",
+		"RRR"
+	],
+	"key": {
+		"L": {
+			"item": "projectexpansion:solar_emc_link"
+		},
+		"C": {
+			"item": "projectexpansion:solar_compressed_collector"
+		},
+		"R": {
+			"item": "projectexpansion:solar_relay"
+		}
+	},
+	"result": {
+		"id": "projectexpansion:solar_power_flower"
+	}
+}

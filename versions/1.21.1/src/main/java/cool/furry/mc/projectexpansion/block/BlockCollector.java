@@ -97,7 +97,7 @@ public class BlockCollector extends BlockDirection implements IHasMatter, Entity
         if(stack.getCount() > 1) {
             list.add(Lang.Blocks.COLLECTOR_STACK_EMC.translateColored(ChatFormatting.GRAY, EMCFormat.getComponent(getMatter().getCollectorOutputForTicks(Config.server.tickDelay.get()).multiply(BigDecimal.valueOf(stack.getCount()))).setStyle(ColorStyle.GREEN)));
         }
-        list.add(Lang.Blocks.COLLECTOR_MAX_STORAGE.translateColored(ChatFormatting.GRAY, EMCFormat.getComponent(Fuel.getCollectorEMCLimit(getMatter())).setStyle(ColorStyle.GREEN)));
+        list.add(Lang.Blocks.COLLECTOR_MAX_STORAGE.translateColored(ChatFormatting.GRAY, EMCFormat.getComponent(getMatter().getCollectorCapacity()).setStyle(ColorStyle.GREEN)));
         list.add(Lang.SEE_WIKI.translateColored(ChatFormatting.AQUA));
     }
 

@@ -1,0 +1,21 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"group": "projectexpansion:matter/cluster",
+	"ingredients": [
+		{
+			"item": "projectexpansion:cluster_matter"
+		},
+		{
+			"item": "projectexpansion:cluster_matter"
+		},
+		{
+			"item": "projectexpansion:cluster_matter"
+		},
+		{
+			"item": "projectexpansion:cluster_matter"
+		}
+	],
+	"result": {
+		"item": "projectexpansion:cluster_matter_block"
+	}
+}

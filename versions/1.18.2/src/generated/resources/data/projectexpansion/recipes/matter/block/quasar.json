@@ -1,0 +1,21 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"group": "projectexpansion:matter/quasar",
+	"ingredients": [
+		{
+			"item": "projectexpansion:quasar_matter"
+		},
+		{
+			"item": "projectexpansion:quasar_matter"
+		},
+		{
+			"item": "projectexpansion:quasar_matter"
+		},
+		{
+			"item": "projectexpansion:quasar_matter"
+		}
+	],
+	"result": {
+		"item": "projectexpansion:quasar_matter_block"
+	}
+}

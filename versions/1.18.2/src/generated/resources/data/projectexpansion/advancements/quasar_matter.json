@@ -1,0 +1,33 @@
+{
+	"parent": "projectexpansion:nebula_matter",
+	"criteria": {
+		"quasar_matter": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"projectexpansion:quasar_matter"
+						]
+					}
+				]
+			}
+		}
+	},
+	"display": {
+		"title": {
+			"translate": "advancements.projectexpansion.quasar_matter"
+		},
+		"description": {
+			"translate": "advancements.projectexpansion.quasar_matter.description"
+		},
+		"icon": {
+			"item": "projectexpansion:quasar_matter"
+		}
+	},
+	"requirements": [
+		[
+			"quasar_matter"
+		]
+	]
+}

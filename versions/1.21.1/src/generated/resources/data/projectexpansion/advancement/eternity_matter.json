@@ -1,0 +1,32 @@
+{
+	"parent": "projectexpansion:cosmos_matter",
+	"criteria": {
+		"eternity_matter": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "projectexpansion:eternity_matter"
+					}
+				]
+			}
+		}
+	},
+	"display": {
+		"title": {
+			"translate": "advancements.projectexpansion.eternity_matter"
+		},
+		"description": {
+			"translate": "advancements.projectexpansion.eternity_matter.description"
+		},
+		"icon": {
+			"id": "projectexpansion:eternity_matter"
+		}
+	},
+	"requirements": [
+		[
+			"eternity_matter"
+		]
+	],
+	"sends_telemetry_event": true
+}

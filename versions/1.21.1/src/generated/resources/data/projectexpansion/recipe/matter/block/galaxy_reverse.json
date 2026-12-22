@@ -1,0 +1,13 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"group": "projectexpansion:matter/galaxy",
+	"ingredients": [
+		{
+			"item": "projectexpansion:galaxy_matter_block"
+		}
+	],
+	"result": {
+		"id": "projectexpansion:galaxy_matter",
+		"count": 4
+	}
+}

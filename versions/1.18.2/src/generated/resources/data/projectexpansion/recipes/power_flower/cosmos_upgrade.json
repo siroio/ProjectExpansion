@@ -1,0 +1,26 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"group": "projectexpansion:matter/cosmos",
+	"pattern": [
+		"CLC",
+		"RPR",
+		"RRR"
+	],
+	"key": {
+		"L": {
+			"item": "projectexpansion:cosmos_emc_link"
+		},
+		"C": {
+			"item": "projectexpansion:cosmos_compressed_collector"
+		},
+		"R": {
+			"item": "projectexpansion:cosmos_relay"
+		},
+		"P": {
+			"item": "projectexpansion:cluster_power_flower"
+		}
+	},
+	"result": {
+		"item": "projectexpansion:cosmos_power_flower"
+	}
+}

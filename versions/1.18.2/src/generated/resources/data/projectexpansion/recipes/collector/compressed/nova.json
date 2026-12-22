@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"group": "projectexpansion:matter/nova",
+	"pattern": [
+		"CCC",
+		"CCC",
+		"CCC"
+	],
+	"key": {
+		"C": {
+			"item": "projectexpansion:nova_collector"
+		}
+	},
+	"result": {
+		"item": "projectexpansion:nova_compressed_collector"
+	}
+}

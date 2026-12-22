@@ -1,0 +1,33 @@
+{
+	"parent": "projectexpansion:quasar_matter",
+	"criteria": {
+		"quasar_matter_block": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"projectexpansion:quasar_matter_block"
+						]
+					}
+				]
+			}
+		}
+	},
+	"display": {
+		"title": {
+			"translate": "advancements.projectexpansion.quasar_matter_block"
+		},
+		"description": {
+			"translate": "advancements.projectexpansion.quasar_matter_block.description"
+		},
+		"icon": {
+			"item": "projectexpansion:quasar_matter_block"
+		}
+	},
+	"requirements": [
+		[
+			"quasar_matter_block"
+		]
+	]
+}

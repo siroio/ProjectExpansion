@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"group": "projectexpansion:matter/cluster",
+	"pattern": [
+		"CCC",
+		"CCC",
+		"CCC"
+	],
+	"key": {
+		"C": {
+			"item": "projectexpansion:cluster_collector"
+		}
+	},
+	"result": {
+		"item": "projectexpansion:cluster_compressed_collector"
+	}
+}
